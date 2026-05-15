@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Tracking | Excellence Web Service</title>
+    <link rel="icon" type="image/png" href="../images/company logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('excellence_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.add('light-mode');
+                document.addEventListener('DOMContentLoaded', () => document.body.classList.add('light-mode'));
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="../images/company logo.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="logo-text">
+                <span class="logo-brand">Excellence</span>
+                <span class="logo-service">Dashboard</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-subtitle">Overview</div>
+            <a href="dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                Main Dashboard
+            </a>
+            <a href="index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v5l9 4 9-4z"></path></svg>
+                Market Overview
+            </a>
+            
+            <div class="nav-subtitle">Performance</div>
+            <a href="rankings.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Search Rankings
+            </a>
+            <a href="ads.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect></svg>
+                Ad Tracking
+            </a>
+            <a href="speed.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                Site Speed
+            </a>
+            <a href="companies.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                Company List
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="theme-toggle" id="themeToggle" title="Switch Theme">
+                <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
+                <svg id="sunIcon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="18.36" x2="5.64" y2="16.92"></line><line x1="18.36" y1="4.22" x2="19.78" y2="5.64"></line></svg>
+            </button>
+            <div class="user-profile" onclick="window.location.href='admin.html'" title="Logout">
+                <div class="user-info">
+                    <span class="user-name">Welcome, Admin</span>
+                    <span class="user-role">Ads Manager</span>
+                </div>
+                <img src="../images/company logo.png" class="user-avatar" alt="User">
+            </div>
+        </header>
+
+        <div class="dashboard-header">
+            <div>
+                <h1>Ad Intelligence</h1>
+                <p>Tracking what competitors spend and their ads on different sites.</p>
+            </div>
+            <button class="btn-action">
+                Get Ad Report
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Active Campaigns</div>
+                <div class="metric-value">48</div>
+                <div class="metric-trend trend-up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    High Activity
+                </div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Biggest Spender</div>
+                <div class="metric-value" style="font-size: 1.5rem;">TechVision</div>
+                <div class="metric-trend">$28k Est. / Month</div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Market CPC Avg</div>
+                <div class="metric-value">$4.25</div>
+                <div class="metric-trend trend-up">Cost Rising</div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Primary Channel</div>
+                <div class="metric-value" style="font-size: 1.5rem;">LinkedIn</div>
+                <div class="metric-trend">45% Market Weight</div>
+            </div>
+
+            <div class="dash-card col-span-8">
+                <div class="metric-label">Competitor Ad Spending ($)</div>
+                <div class="chart-container" style="height: 350px;"><canvas id="adSpendChart"></canvas></div>
+            </div>
+
+            <div class="dash-card col-span-4">
+                <div class="metric-label">Ad Distribution</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Platform</th>
+                                <th>Our Ads</th>
+                                <th>Rivals</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>LinkedIn</td>
+                                <td>5</td>
+                                <td style="color: var(--danger); font-weight: 700;">24</td>
+                            </tr>
+                            <tr>
+                                <td>Google Search</td>
+                                <td>8</td>
+                                <td style="color: var(--danger); font-weight: 700;">15</td>
+                            </tr>
+                            <tr>
+                                <td>Meta Ads</td>
+                                <td>2</td>
+                                <td style="color: var(--danger); font-weight: 700;">7</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dash-card col-span-12">
+                <div class="metric-label">Ad Design Examples</div>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; margin-top: 1.5rem;">
+                    <div style="background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.5rem;">
+                        <div style="color: var(--primary-light); font-weight: 800; font-size: 0.75rem; margin-bottom: 0.75rem; text-transform: uppercase;">TechVision Dynamics</div>
+                        <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">Cloud Infrastructure</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">Scale your business with 99.99% uptime. Get a quote today.</div>
+                        <div style="margin-top: 1.5rem; display: flex; align-items: center; gap: 8px; color: var(--success); font-weight: 700; font-size: 0.8rem;">
+                            <span class="pulse-dot"></span> Live on LinkedIn
+                        </div>
+                    </div>
+                    <div style="background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.5rem;">
+                        <div style="color: var(--primary-light); font-weight: 800; font-size: 0.75rem; margin-bottom: 0.75rem; text-transform: uppercase;">Nexus Digital Solutions</div>
+                        <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">Free SEO Check</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">Check your search rankings for free. Limited time offer.</div>
+                        <div style="margin-top: 1.5rem; display: flex; align-items: center; gap: 8px; color: var(--success); font-weight: 700; font-size: 0.8rem;">
+                            <span class="pulse-dot"></span> Live on Google
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const moonIcon = document.getElementById('moonIcon');
+            const sunIcon = document.getElementById('sunIcon');
+            const body = document.body;
+
+            function updateIcons() {
+                if (body.classList.contains('light-mode')) {
+                    moonIcon.style.display = 'none';
+                    sunIcon.style.display = 'block';
+                } else {
+                    moonIcon.style.display = 'block';
+                    sunIcon.style.display = 'none';
+                }
+            }
+            updateIcons();
+
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('light-mode');
+                const isLight = body.classList.contains('light-mode');
+                localStorage.setItem('excellence_theme', isLight ? 'light' : 'dark');
+                updateIcons();
+            });
+
+            const adSpendCtx = document.getElementById('adSpendChart').getContext('2d');
+            new Chart(adSpendCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['TechVision', 'Nexus Digital', 'Excellence (Us)', 'InnovaTech'],
+                    datasets: [{
+                        label: 'Monthly Ad Investment ($)',
+                        data: [28000, 18500, 12500, 5000],
+                        backgroundColor: '#4f46e5',
+                        borderRadius: 12,
+                        barThickness: 40
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { 
+                        y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } },
+                        x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+tml>

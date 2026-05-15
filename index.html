@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview | Excellence Web Service</title>
+    <link rel="icon" type="image/png" href="../images/company logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Anti-flicker: apply theme immediately
+        (function() {
+            const savedTheme = localStorage.getItem('excellence_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.add('light-mode');
+                document.addEventListener('DOMContentLoaded', () => document.body.classList.add('light-mode'));
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="../images/company logo.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="logo-text">
+                <span class="logo-brand">Excellence</span>
+                <span class="logo-service">Dashboard</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-subtitle">Overview</div>
+            <a href="dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                Main Dashboard
+            </a>
+            <a href="index.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v5l9 4 9-4z"></path></svg>
+                Market Overview
+            </a>
+            
+            <div class="nav-subtitle">Performance</div>
+            <a href="rankings.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Search Rankings
+            </a>
+            <a href="ads.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect></svg>
+                Ad Tracking
+            </a>
+            <a href="speed.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                Site Speed
+            </a>
+            <a href="companies.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                Company List
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="theme-toggle" id="themeToggle" title="Switch Theme">
+                <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
+                <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="18.36" x2="5.64" y2="16.92"></line><line x1="18.36" y1="4.22" x2="19.78" y2="5.64"></line></svg>
+            </button>
+            <div class="user-profile" onclick="window.location.href='admin.html'" title="Click to Logout">
+                <div class="user-info">
+                    <span class="user-name">Welcome, Admin</span>
+                    <span class="user-role">Admin User</span>
+                </div>
+                <img src="../images/company logo.png" class="user-avatar" alt="User">
+            </div>
+        </header>
+
+        <div class="dashboard-header">
+            <div>
+                <h1>Market Overview</h1>
+                <p><span class="pulse-dot"></span> Checking how we compare to other companies today.</p>
+            </div>
+            <button class="btn-action" onclick="window.location.href='dashboard.html'">
+                View Main Dashboard
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Client Sentiment</div>
+                <div class="metric-value">9.2 / 10</div>
+                <div class="metric-trend trend-up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    Top Tier
+                </div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Conversion Ratio</div>
+                <div class="metric-value">3.5 : 1</div>
+                <div class="metric-trend trend-up">Industry Leading</div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Market Penetration</div>
+                <div class="metric-value">88%</div>
+                <div class="metric-trend trend-up">Rapid Expansion</div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Social Echo</div>
+                <div class="metric-value">4.8k</div>
+                <div class="metric-trend trend-down">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+                    -2% Variance
+                </div>
+            </div>
+
+            <div class="dash-card col-span-4">
+                <div class="metric-label">Sector Leaders</div>
+                <div class="table-container">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><span style="color: var(--primary-light);">01</span></td>
+                                <td><b style="color: white;">Excellence Web</b></td>
+                                <td style="text-align: right; color: var(--success); font-weight: 800;">32%</td>
+                            </tr>
+                            <tr>
+                                <td>02</td>
+                                <td>TechVision</td>
+                                <td style="text-align: right; color: var(--text-muted);">28%</td>
+                            </tr>
+                            <tr>
+                                <td>03</td>
+                                <td>Nexus Digital</td>
+                                <td style="text-align: right; color: var(--text-muted);">19%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dash-card col-span-8">
+                <div class="metric-label">Growth Analytics</div>
+                <div class="chart-container"><canvas id="growthChart"></canvas></div>
+            </div>
+
+            <div class="dash-card col-span-8">
+                <div class="metric-label">Comparing Services</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Features</th>
+                                <th>Excellence</th>
+                                <th>Others</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Custom Apps</td>
+                                <td style="color: var(--success); font-weight: 700;">Included</td>
+                                <td style="color: var(--text-muted);">Extra Charge</td>
+                            </tr>
+                            <tr>
+                                <td>24/7 Support</td>
+                                <td style="color: var(--success); font-weight: 700;">Free</td>
+                                <td style="color: var(--text-muted);">Paid</td>
+                            </tr>
+                            <tr>
+                                <td>AI Tools</td>
+                                <td style="color: var(--success); font-weight: 700;">Built-in</td>
+                                <td style="color: var(--text-muted);">None</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dash-card col-span-4">
+                <div class="metric-label">Latest News</div>
+                <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1rem;">
+                    <div style="padding: 1rem; background: var(--glass); border-left: 4px solid var(--primary); border-radius: 8px;">
+                        <b style="color: white; font-size: 0.9rem;">Competitor Price Drop</b><br>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">TechVision dropped their prices by 10%.</span>
+                    </div>
+                    <div style="padding: 1rem; background: var(--glass); border-left: 4px solid var(--success); border-radius: 8px;">
+                        <b style="color: white; font-size: 0.9rem;">New Big Project</b><br>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">We won a new contract today.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const moonIcon = document.getElementById('moonIcon');
+            const sunIcon = document.getElementById('sunIcon');
+            const body = document.body;
+
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('light-mode');
+                const isLight = body.classList.contains('light-mode');
+                localStorage.setItem('excellence_theme', isLight ? 'light' : 'dark');
+            });
+
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [
+                        { label: 'Excellence', data: [28, 30, 31, 32, 33, 34], borderColor: '#4f46e5', backgroundColor: 'rgba(79, 70, 229, 0.1)', fill: true, tension: 0.4 },
+                        { label: 'Others', data: [20, 22, 21, 23, 22, 24], borderColor: '#94a3b8', borderDash: [5, 5], tension: 0.4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#94a3b8', font: { family: 'Inter', weight: 600 } } } },
+                    scales: { 
+                        y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } },
+                        x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

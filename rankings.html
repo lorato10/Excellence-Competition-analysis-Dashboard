@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Rankings | Excellence Web Service</title>
+    <link rel="icon" type="image/png" href="../images/company logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('excellence_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.add('light-mode');
+                document.addEventListener('DOMContentLoaded', () => document.body.classList.add('light-mode'));
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="../images/company logo.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="logo-text">
+                <span class="logo-brand">Excellence</span>
+                <span class="logo-service">Dashboard</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-subtitle">Overview</div>
+            <a href="dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                Main Dashboard
+            </a>
+            <a href="index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v5l9 4 9-4z"></path></svg>
+                Market Overview
+            </a>
+            
+            <div class="nav-subtitle">Performance</div>
+            <a href="rankings.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Search Rankings
+            </a>
+            <a href="ads.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect></svg>
+                Ad Tracking
+            </a>
+            <a href="speed.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                Site Speed
+            </a>
+            <a href="companies.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                Company List
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="theme-toggle" id="themeToggle" title="Switch Theme">
+                <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
+                <svg id="sunIcon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="18.36" x2="5.64" y2="16.92"></line><line x1="18.36" y1="4.22" x2="19.78" y2="5.64"></line></svg>
+            </button>
+            <div class="user-profile" onclick="window.location.href='admin.html'" title="Logout">
+                <div class="user-info">
+                    <span class="user-name">Welcome, Admin</span>
+                    <span class="user-role">SEO Manager</span>
+                </div>
+                <img src="../images/company logo.png" class="user-avatar" alt="User">
+            </div>
+        </header>
+
+        <div class="dashboard-header">
+            <div>
+                <h1>Search Rankings</h1>
+                <p>Tracking how easily people find us on search engines.</p>
+            </div>
+            <button class="btn-action">
+                Check Rankings Now
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Website Visibility</div>
+                <div class="metric-value">145k</div>
+                <div class="metric-trend trend-up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    +15% Growth
+                </div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Top 3 Results</div>
+                <div class="metric-value">428</div>
+                <div class="metric-trend trend-up">Dominating Market</div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">CTR Average</div>
+                <div class="metric-value">4.8%</div>
+                <div class="metric-trend trend-up">Above Benchmark</div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Trust Score</div>
+                <div class="metric-value">78 / 100</div>
+                <div class="metric-trend trend-up">Very Strong</div>
+            </div>
+
+            <div class="dash-card col-span-8">
+                <div class="metric-label">Important Keywords</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Keyword</th>
+                                <th>Search Volume</th>
+                                <th>Our Rank</th>
+                                <th>Competitor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b style="color: white;">Web Development</b></td>
+                                <td style="color: var(--text-muted);">45k</td>
+                                <td style="color: var(--success); font-weight: 800;">#1</td>
+                                <td style="color: var(--text-muted);">#4 (TechVision)</td>
+                            </tr>
+                            <tr>
+                                <td><b style="color: white;">App Architecture</b></td>
+                                <td style="color: var(--text-muted);">32k</td>
+                                <td style="color: var(--success); font-weight: 800;">#2</td>
+                                <td style="color: var(--text-muted);">#12 (Nexus)</td>
+                            </tr>
+                            <tr>
+                                <td><b style="color: white;">Cloud Consulting</b></td>
+                                <td style="color: var(--text-muted);">68k</td>
+                                <td style="color: var(--warning); font-weight: 800;">#6</td>
+                                <td style="color: var(--success);">#2 (Emirates)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dash-card col-span-4">
+                <div class="metric-label">Where Traffic Comes From</div>
+                <div class="chart-container" style="height: 250px;"><canvas id="trafficChart"></canvas></div>
+            </div>
+
+            <div class="dash-card col-span-12">
+                <div class="metric-label">Ranking Progress</div>
+                <div class="chart-container" style="height: 350px;"><canvas id="rankingChart"></canvas></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const moonIcon = document.getElementById('moonIcon');
+            const sunIcon = document.getElementById('sunIcon');
+            const body = document.body;
+
+            function updateIcons() {
+                if (body.classList.contains('light-mode')) {
+                    moonIcon.style.display = 'none';
+                    sunIcon.style.display = 'block';
+                } else {
+                    moonIcon.style.display = 'block';
+                    sunIcon.style.display = 'none';
+                }
+            }
+            updateIcons();
+
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('light-mode');
+                const isLight = body.classList.contains('light-mode');
+                localStorage.setItem('excellence_theme', isLight ? 'light' : 'dark');
+                updateIcons();
+            });
+
+            const trafficCtx = document.getElementById('trafficChart').getContext('2d');
+            new Chart(trafficCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Organic', 'Direct', 'Referral', 'Social'],
+                    datasets: [{ 
+                        data: [45, 25, 15, 15], 
+                        backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#1e293b'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false, 
+                    cutout: '75%', 
+                    plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'Inter' } } } } 
+                }
+            });
+
+            const rankingCtx = document.getElementById('rankingChart').getContext('2d');
+            new Chart(rankingCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+                    datasets: [
+                        { label: 'Excellence', data: [65, 70, 75, 80, 85, 88], borderColor: '#4f46e5', backgroundColor: 'rgba(79, 70, 229, 0.1)', fill: true, tension: 0.4 },
+                        { label: 'Market Average', data: [50, 52, 51, 55, 54, 56], borderColor: '#94a3b8', borderDash: [5, 5], tension: 0.4 }
+                    ]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false, 
+                    scales: { 
+                        y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } },
+                        x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+                    } 
+                }
+            });
+        });
+    </script>
+</body>
+</html>

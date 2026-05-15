@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Dashboard | Excellence Web Service</title>
+    <link rel="icon" type="image/png" href="../images/company logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('excellence_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.add('light-mode');
+                document.addEventListener('DOMContentLoaded', () => document.body.classList.add('light-mode'));
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="../images/company logo.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="logo-text">
+                <span class="logo-brand">Excellence</span>
+                <span class="logo-service">Executive Suite</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-subtitle">Overview</div>
+            <a href="dashboard.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                Main Dashboard
+            </a>
+            <a href="index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v5l9 4 9-4z"></path></svg>
+                Market Overview
+            </a>
+            
+            <div class="nav-subtitle">Performance</div>
+            <a href="rankings.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Search Rankings
+            </a>
+            <a href="ads.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect></svg>
+                Ad Tracking
+            </a>
+            <a href="speed.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                Site Speed
+            </a>
+            <a href="companies.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                Company List
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="theme-toggle" id="themeToggle" title="Switch Theme">
+                <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
+                <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="18.36" x2="5.64" y2="16.92"></line><line x1="18.36" y1="4.22" x2="19.78" y2="5.64"></line></svg>
+            </button>
+            <div class="user-profile" onclick="window.location.href='admin.html'" title="Logout">
+                <div class="user-info">
+                    <span class="user-name">Welcome, Admin</span>
+                    <span class="user-role">Main Manager</span>
+                </div>
+                <img src="../images/company logo.png" class="user-avatar" alt="User">
+            </div>
+        </header>
+
+        <div class="dashboard-header">
+            <div>
+                <h1>Main Dashboard</h1>
+                <p>High-level summary of our business and market standing.</p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-action" style="background: var(--glass); border: 1px solid var(--glass-border);">
+                    Generate Report
+                </button>
+                <button class="btn-action">
+                    Export Data
+                </button>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- KPIs -->
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Market Share</div>
+                <div class="metric-value">34.2%</div>
+                <div class="metric-trend trend-up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    +1.4% QoQ
+                </div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Avg. Engagement</div>
+                <div class="metric-value">8.9/10</div>
+                <div class="metric-trend trend-up">Excellent Stability</div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Project Wins</div>
+                <div class="metric-value">₹4.2Cr</div>
+                <div class="metric-trend trend-up">+12% Projected</div>
+            </div>
+            <div class="dash-card col-span-3">
+                <div class="metric-label">Risk Exposure</div>
+                <div class="metric-value" style="color: var(--warning);">Medium</div>
+                <div class="metric-trend">Contained Status</div>
+            </div>
+
+            <!-- Charts -->
+            <div class="dash-card col-span-8">
+                <div class="metric-label">Growth Over Time</div>
+                <div class="chart-container"><canvas id="summaryChart"></canvas></div>
+            </div>
+
+            <div class="dash-card col-span-4">
+                <div class="metric-label">Regional Distribution</div>
+                <div class="chart-container" style="height: 350px;"><canvas id="regionChart"></canvas></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const moonIcon = document.getElementById('moonIcon');
+            const sunIcon = document.getElementById('sunIcon');
+            const body = document.body;
+
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('light-mode');
+                const isLight = body.classList.contains('light-mode');
+                localStorage.setItem('excellence_theme', isLight ? 'light' : 'dark');
+            });
+
+            // Growth Chart
+            const summaryCtx = document.getElementById('summaryChart').getContext('2d');
+            new Chart(summaryCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4', 'Q1 (Proj)', 'Q2 (Proj)'],
+                    datasets: [{
+                        label: 'Growth Trend',
+                        data: [22, 25, 28, 31, 34, 38],
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { 
+                        y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } },
+                        x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+                    }
+                }
+            });
+
+            // Region Chart
+            const regionCtx = document.getElementById('regionChart').getContext('2d');
+            new Chart(regionCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['India', 'UAE', 'USA', 'Other'],
+                    datasets: [{
+                        data: [55, 25, 10, 10],
+                        backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#1e293b'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '80%',
+                    plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'Inter' } } } }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
